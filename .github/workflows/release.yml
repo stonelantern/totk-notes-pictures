@@ -1,0 +1,25 @@
+# A tag v<number> makes that set's release: the pictures as the one file that the app fetches (make_set.py).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Make the file
+        run: python3 make_set.py "$TAG" > set.txt && cat set.txt
+      - name: Release it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "The pictures of the 240 voice memories, as the app fetches them by itself. There is nothing to do here."; echo; echo '```'; cat set.txt; echo '```'; } > notes.md
+          gh release create "$TAG" voice-memory-pictures.zip --title "Set $TAG" --notes-file notes.md
