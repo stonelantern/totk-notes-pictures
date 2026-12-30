@@ -5,7 +5,7 @@ The Legend of Zelda: Tears of the Kingdom on PC. Each shows what that memory is 
 place (the fireflies of `kohga-30` at another spot where they gather; the balloons of `kohga-15` and `kohga-19` set a few steps aside), with the game's own light (960 x 540).
 
 **There is nothing to do here:** the app fetches them by itself, once, and keeps them on your PC. They are in a repository of their
-own so that the app's holds none of the game's art.
+own so that the app's need not carry them.
 
 - The set is the file `voice-memory-pictures.zip` of the [newest release](https://github.com/stonelantern/totk-notes-pictures/releases):
   `zelda-1.webp` to `zelda-150.webp`, `rauru-1.webp` to `rauru-35.webp` and `kohga-1.webp` to `kohga-55.webp`.
